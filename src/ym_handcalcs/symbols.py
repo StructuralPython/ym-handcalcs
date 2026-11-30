@@ -83,6 +83,10 @@ def swap_identifier(renderer, node: Name, base_context: BRC) -> Name:
     typeset from its spec. Text that is not an identifier (markup from another
     rule) is left alone.
     """
+    if getattr(node, "function", False):
+        # A function's name is one upright word (``glulam_mr``), never a symbol
+        # with subscripts; handcalcs marks it on the Name node.
+        return node
     options = identifier_options(renderer, base_context)
     identifier = node.identifier
     if identifier in options.symbols or is_identifier(identifier):

@@ -332,7 +332,8 @@ class ReportLabRenderer(BaseRenderer):
         )
 
     def header_flowable(self, header: str, depth: int) -> Flowable:
-        marker = f'<font color="{self.palette.accent}">\u25B8</font>\u2002'
+        # A plain square: a block header is not a control (it doesn't fold).
+        marker = f'<font color="{self.palette.accent}">\u25AA</font>\u2002'
         return BreakingParagraph(
             marker + inline_matrices(header, self.matrices), self.style("hcBlockHeader"),
             background=self.palette.color("accent_soft"),
