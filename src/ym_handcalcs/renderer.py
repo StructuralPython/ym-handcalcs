@@ -588,3 +588,16 @@ def for_block_header(renderer: RLR, node: ForBlock, base_context: BRC) -> str:
     target = renderer.render(node.assigns[0], base_context)
     iterable = renderer.render(node.iterator[0], base_context)
     return f"{keyword(renderer, 'Iterating over each')} {target} {keyword(renderer, 'in')} {iterable}:"
+
+
+try:  # handcalcs with ``# hc: --dive`` (the base renderer shows it otherwise)
+    from handcalcs.renderers.base import dive_call, render_symbolic
+except ImportError:  # pragma: no cover - older handcalcs
+    dive_call = None
+
+if dive_call is not None:
+
+    @RLR.register("header:dive_block")
+    def dive_block_header(renderer: RLR, node, base_context: BRC) -> str:
+        call = render_symbolic(renderer, dive_call(node), base_context)
+        return f"{keyword(renderer, 'Calculating')} {call}:"
