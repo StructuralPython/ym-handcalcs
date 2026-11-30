@@ -133,7 +133,7 @@ wheels = [
 
 [[package]]
 name = "handcalcs"
-version = "2.0.0"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "innerscope" },
@@ -141,9 +141,9 @@ dependencies = [
     { name = "pfst" },
     { name = "platformdirs" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7a/4f/ad909f386fec25bc9034d2ca4f26fe9422f976ec2715c04c76b0aae5d55e/handcalcs-2.0.0.tar.gz", hash = "sha256:6f189c404c630c4e0117284d6de6ac357c5e2f074d49293c558d99f3dcb3764a", size = 200195, upload-time = "2026-11-24T06:40:05.123Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/4d/58a99cb04b759b948eda4562b506cf86896fdac524eed7dd0ad0d873eb72/handcalcs-2.1.0.tar.gz", hash = "sha256:66f362193f613a47cc513cad4a1a59017d683ed879446d6a1bf3f6abffef9c66", size = 212766, upload-time = "2026-11-30T23:05:37.051Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cf/65/85a67390085518743e17ac1c4b80e562f3de7d92ff6474bbbd0689e83ac5/handcalcs-2.0.0-py3-none-any.whl", hash = "sha256:4e25ab4bd3c2a9897a9dc5b4ad765b66b1632d1f07b2c8c6385f4a173862d9da", size = 225095, upload-time = "2026-11-24T06:40:03.445Z" },
+    { url = "https://files.pythonhosted.org/packages/71/e7/6cb066999ce737526b50921a3f168825bf927df61b1fca8fb613deaaa315/handcalcs-2.1.0-py3-none-any.whl", hash = "sha256:e2644531bc6e50d6678faf1f44064157b8e522cb82edb88a614a8941c54e009e", size = 238109, upload-time = "2026-11-30T23:05:35.57Z" },
 ]
 
 [[package]]
@@ -778,7 +778,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "handcalcs", specifier = ">=2.0.0" },
+    { name = "handcalcs", specifier = ">=2.1.0" },
     { name = "reportlab", specifier = ">=4.5.1" },
     { name = "wenmode", specifier = ">=0.15.3" },
 ]
