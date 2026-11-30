@@ -9,7 +9,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = [
-    "handcalcs>=2.0.0",
+    "handcalcs>=2.1.0",
     "reportlab>=4.5.1",
     "wenmode>=0.15.3",
 ]
