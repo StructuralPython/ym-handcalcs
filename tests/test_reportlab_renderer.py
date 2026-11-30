@@ -1225,3 +1225,14 @@ def test_dive_header():
     header = next(f for _, f in leaves(story) if isinstance(f, BreakingParagraph))
     assert "Calculating" in header.markup
     assert "→" in header.markup and "=2" in header.markup
+
+
+@pytest.mark.skipif(
+    "function" not in __import__("handcalcs.parsing.nodes").parsing.nodes.Name.__dataclass_fields__,
+    reason="handcalcs does not mark function names yet",
+)
+def test_function_names_are_whole():
+    story = render("def glulam_mr(b):\n    return b\nM_r = glulam_mr(2)\n")["story"]
+    text = " ".join(str(getattr(f, "columns", "")) for _, f in leaves(story))
+    assert "glulam_mr(" in text
+    assert "glulam<sub>" not in text
