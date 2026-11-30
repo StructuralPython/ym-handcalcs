@@ -1207,3 +1207,21 @@ def test_only_the_values_too_wide_for_stacked_fractions_write_them_inline():
     _, cells, _ = line.choose(200, line.target_width())
     symbolic, numeric = cells[0][2], cells[1][2]
     assert isinstance(symbolic, MathRow) and isinstance(numeric, Paragraph)
+
+
+@pytest.mark.skipif(
+    not hasattr(__import__("handcalcs.renderers.base").renderers.base, "dive_call"),
+    reason="handcalcs has no '# hc: --dive' yet",
+)
+def test_dive_header():
+    source = (
+        "def grape(kiwi, lemon=2):\n"
+        "    melon = kiwi * lemon\n"
+        "    return melon\n"
+        "apple = 3\n"
+        "berry = grape(apple)  # hc: --dive\n"
+    )
+    story = render(source)["story"]
+    header = next(f for _, f in leaves(story) if isinstance(f, BreakingParagraph))
+    assert "Calculating" in header.markup
+    assert "→" in header.markup and "=2" in header.markup
