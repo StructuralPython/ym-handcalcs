@@ -1236,3 +1236,37 @@ def test_function_names_are_whole():
     text = " ".join(str(getattr(f, "columns", "")) for _, f in leaves(story))
     assert "glulam_mr(" in text
     assert "glulam<sub>" not in text
+
+
+DIVE = (
+    "def grape(kiwi, lemon=2):\n"
+    "    melon = kiwi * lemon\n"
+    "    return melon\n"
+    "apple = 3\n"
+    "berry = grape(apple)  # hc: --dive\n"
+)
+
+
+def _melon_depth(story) -> int:
+    return next(
+        d for d, f in leaves(story) if "melon" in str(getattr(f, "columns", "")).split("=")[0]
+    )
+
+
+def test_dive_without_its_header_stays_indented():
+    story = render("# hc: dive_header = False\n" + DIVE)["story"]
+    assert not any(isinstance(f, BreakingParagraph) for _, f in leaves(story))
+    assert _melon_depth(story) == 1
+
+
+def test_dive_dedent_sets_the_body_flush():
+    story = render("# hc: dive_header = False; dive_dedent = True\n" + DIVE)["story"]
+    assert not any(isinstance(f, BreakingParagraph) for _, f in leaves(story))
+    assert _melon_depth(story) == 0
+
+
+def test_dive_fold():
+    source = DIVE.replace("apple = 3\nberry = grape(apple)", "kiwi = 3\nberry = grape(kiwi)")
+    story = render("# hc: dive_fold = True\n" + source)["story"]
+    header = next(f for _, f in leaves(story) if isinstance(f, BreakingParagraph))
+    assert "→" not in header.markup and "=2" in header.markup
