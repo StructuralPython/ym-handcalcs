@@ -26,6 +26,7 @@ from handcalcs.renderers.base import (
     PAGE_BREAK,
     BaseRenderContext,
     BaseRenderer,
+    HiddenHeader,
     RenderContext,
     elide_matrix,
     infix_binop,
@@ -208,6 +209,9 @@ class ReportLabRenderer(BaseRenderer):
         # A block is ``[header, body]`` -- detected by its body being a list.
         if isinstance(item[-1], list):
             header, body = item[0], item[-1]
+            if isinstance(header, HiddenHeader):
+                # A dive without its header (dive_header = False): the body still indented.
+                return [_Placed(f) for f in self.join_items(body, depth + 1, base_context)]
             if not (isinstance(header, str) and header.strip()):
                 return self.group(self.join_items(body, depth, base_context))
             return [
