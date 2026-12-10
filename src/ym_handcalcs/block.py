@@ -53,6 +53,8 @@ OPTIONS = SOURCE_OPTIONS | {"theme_color", "base_size", "namespace", "headings",
 
 def block_options(block_key: str, block_value: Any) -> dict:
     """The block's options as a dict; a bare string is the source."""
+    if hasattr(block_value, "model_dump"):  # ymprint 0.19+ validated it as HcParams
+        block_value = block_value.model_dump(exclude_none=True)
     if isinstance(block_value, str):
         return {"source": block_value}
     if not isinstance(block_value, dict) or not SOURCE_OPTIONS & set(block_value):
@@ -262,3 +264,15 @@ def convert_hc_block(block_key: str, block_value: Any, context: dict) -> list:
     )
     result = HandCalcs(renderer=renderer).render_run(source, run_vars, values)
     return list(result["story"])
+
+
+def _declare_schema() -> None:
+    """With ymprint 0.19 or later, ymprint checks `_hc` values against HcParams."""
+    try:
+        from .params import HcParams
+    except ImportError:  # ymprint not installed, or too old for block models
+        return
+    convert_hc_block.ym_schema = HcParams
+
+
+_declare_schema()

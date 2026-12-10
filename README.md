@@ -55,6 +55,12 @@ The value is either the source as a string, or a mapping:
 | `headings` | `document` | How `## ...` heading comments render: `document`, `calc` or `flat` (see [Headings](#headings)). |
 | `fractions` | `stacked` | `stacked` draws a division as a fraction, its numerator over its denominator; `inline` writes `a / b`. |
 
+With ymprint 0.19 or later, ymprint checks these keys before the block runs (a misspelt
+key, `headings: big`, or both `source` and `path` stops the render with a message naming
+the block) and describes them in its editor schema, so an editor flags such mistakes as
+you type. `path` may use `{{ }}` templates, e.g. `path: "{{ calcs }}/beam.py"`; the
+`source` is passed exactly as written, so Python's own `{{` in f-strings is safe.
+
 With `namespace: beam`, the source can still use everything in `_vars`, but the names it
 assigns go in `_vars["beam"]`, replaced each time the block runs, and later Python code
 reads them as `beam["M_f"]`. The top level of `_vars` is left as it was, though an object
