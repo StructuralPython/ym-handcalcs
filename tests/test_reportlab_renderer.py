@@ -1057,6 +1057,22 @@ def test_a_fraction_repeated_in_the_next_column_is_dropped():
     assert spelled(last_line("y = (1 / 2) / 4\n")) == ["y", "frac(frac(1, 2), 4)", "0.125"]
 
 
+@pytest.mark.parametrize("source, target", [
+    ("a = 3\nb = 4\na / b\n", "a / b"),
+    ("a = 3\nb = 4\na / b > 0.5\n", "a / b &gt; 0.5"),
+    ("a = 3\nb = 4\n(a + b) / b <= 2 # hc: --check\n", "(a + b) / b &le; 2"),
+])
+def test_a_fraction_in_the_target_is_written_inline(source, target):
+    # The target cell is a plain paragraph: a fraction token there would be drawn
+    # as its raw characters (tofu), so it is written inline.
+    line = last_line(source)
+    for width in WIDTHS:
+        _, cells, _ = line.choose(width, 120)
+        first = cells[0][0]
+        assert MATRIX_OPEN not in first.text and MATRIX_CLOSE not in first.text
+        assert first.text.replace(NBSP, " ") == target
+
+
 def test_different_fractions_are_both_kept():
     assert spelled(last_line("a = 3\nb = 4\nx = a / b\n")) == ["x", "frac(a, b)", "frac(3, 4)", "0.75"]
 
