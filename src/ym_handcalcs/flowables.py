@@ -421,6 +421,10 @@ class CalcLine(Flowable):
 
     def _values(self, columns: list[str], transform) -> list[str]:
         values = [transform(col) for col in columns]
+        if len(values) >= 2 and self.matrices:
+            # The target cell is a plain paragraph, which can't draw a matrix
+            # token: write its fractions and matrices inline (``a / b``).
+            values[0] = inline_matrices(values[0], self.matrices)
         if self.has_result and len(values) >= 3:
             values[-1] = self.result_markup(values[-1])
         return values
